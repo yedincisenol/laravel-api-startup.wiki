@@ -97,7 +97,7 @@ All http methods means same things for all endpoints
 | GET           | List              |   200         |
 | GET with id   | Get one object    |   200, 404    |
 | POST          | Create new object |   204, 422    |
-| PUT with id   | Update one object |   204, 422    |
+| PUT with id   | Update one object |   204, 422, 404    |
 
 
 
