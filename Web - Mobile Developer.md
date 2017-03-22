@@ -147,7 +147,7 @@ Important notice: The endpoints in under `v1.0/self` requires user Auth. For aut
 
 #### Get users devices
 
-`GET` `v1.0/device`
+`GET` `v1.0/self/device`
 
 | Field         | Means             | Required  |
 |---------------|-------------------|-----------|
@@ -193,7 +193,7 @@ Return body
 
 #### Get single device
 
-`GET` `v1.0/device/:id`
+`GET` `v1.0/self/device/:id`
 
 Returns `200`, `404` response codes
 

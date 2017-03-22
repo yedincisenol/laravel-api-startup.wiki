@@ -7,7 +7,6 @@
     - [User Auth](#user-authentication)
     - [Response Transformers & Rate Limits & Api Versions](#response-transformers---rate-limits---api-versions)
     - [Notifications](#notifications)
-    - [Sms](#sms)
 
 ## Installation
 
