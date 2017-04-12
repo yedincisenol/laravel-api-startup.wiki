@@ -85,6 +85,7 @@ All endpoints returns process related http response codes.
 |-----------|---------------------------------------|---------------|
 |200        | Action complete without error         | Yes           |
 |204        | Action complete without error         | No            |
+|204        | Action complete without error         | No            |
 |404        | Object not found.                     | Yes           |
 |422        | Validation error                      | Yes           |
 |500        | Rate limit, api-auth or server error  | Yes           |
@@ -96,17 +97,31 @@ All http methods means same things for all endpoints
 |---------------|-------------------|---------------|
 | GET           | List              |   200         |
 | GET with id   | Get one object    |   200, 404    |
-| POST          | Create new object |   204, 422    |
+| POST          | Create new object |   204, 422, 201    |
 | PUT with id   | Update one object |   204, 422, 404    |
 
 
 
 ## Endpoints
 
-[![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/9622821cf5caf03736c6)
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://www.getpostman.com/collections/9622821cf5caf03736c6)
 
 > Important Notice: Some values in postman collection are expired or deleted. Please try again with new values
 
+Environments for my example api:
+```
+api_base_endpoint:http://api-startup.yedincisenol.com/
+client_id:6
+client_secret:VqDWlRQ8V8D30v61QdhguvQg54NyldALVhop0d7I
+test_auth:Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjI1ZmVhOGE0NDE3MTBjNzgzNDhlNTY4MzExYWEwMjM5Zjc5NjRiNmFhYjJhZWNiMWI1MjI0ZGY0ODJhNDI0ZWU1NTcwOGZkOGFhZTIxNmM5In0.eyJhdWQiOiI2IiwianRpIjoiMjVmZWE4YTQ0MTcxMGM3ODM0OGU1NjgzMTFhYTAyMzlmNzk2NGI2YWFiMmFlY2IxYjUyMjRkZjQ4MmE0MjRlZTU1NzA4ZmQ4YWFlMjE2YzkiLCJpYXQiOjE0OTAxNDU1OTAsIm5iZiI6MTQ5MDE0NTU5MCwiZXhwIjoxNTIxNjgxNTkwLCJzdWIiOiIzIiwic2NvcGVzIjpbIioiXX0.ix-BkwCfT8OFQ-afIpROWSttrUQxx6OtVGePhumj9dz-f88INpJVWpSr5kKAjFX2timbUAYmqmBi1elhSJKlIU1PAgrpYgsE6pETRw8SDmDKA7psFiK07r5FLkXK6Iwn13VgB0ssWqxLlrbfTG8_Dq9Gue_Wt6BkgxwehDPEq_3Y4dcO3z1P30YJSO27F-61lrGG5gVtNlKeJdlamEmNoxnoboEU3Kp3sCNMDOoEnDOAW1vlzifv_aMOie9B_psHiR6hAt4u_K9j73ySHoa41GK7EgGzT6xj3djBtodurpVdId6u3uM5PdS272gMfjGBkmIYN3cBAUG93Pz4ULIYKUnzZECpOq_9zPR4E3nlemLQjxa9ru4DG9w_uW0uXJjoG6QM5qNWhld-fwlMjNzqPuSFfU3gLS90V1t4t59aZchSnyzyzLDc7OarwYAENo56D0hBSJ3C0L6ezCUe-rrSeksCerfy-p8kk-mQnI85AeAYt2W3Ethjjcv5hccSD7cgBXZTak86mxPIlOSU-KvHIuH8xeKbdhC39ZrfZ_kexY-of_HEQhOdj9ydnh-FBxVTllC3Nz2ReqCr3AFPsXydMfv-QmMKmS1963kmcSKmcolKBqblu0Jy1XFWnZPVhvAHXHFPHMg45BwM1A2BucRYpsLUzXnUY3t09ij8ZX5wqa8
+content_type:application/x-www-form-urlencoded
+lasRandomEmail:1492030291758@yedincisenol.com
+lasRandomDeviceId:1492029895888
+lastRandomDeviceID:1492030403449
+test_refresh_token:DellxtEjPvxpXNyuHq+siJfI9ANiAk9Igea0mXx4zUC80y2c4qt/rZEnrrQ/gFGKxo/Uno/ChqWoGC3CJ9f1GMNMD9ARMUNuDGziGtoxstVmqrHbSd4AN5FRx26H2DA2Dvd95Qq/CUOgeLjyrBg/ddk0RBaqIK2ZkqDwadFSKOMmur3x6MthP+fG7kFPX229xC1fV8iaYno/S65BIvd6xn8ZDJ7YQDnnUz/VPDVxxemLd6c6/M9TLrfHe85LvtZ+d9MaFbUH43vjW3kePUCXXooncAkN0kIKfbY7rRy1aHw75WvHPg1WhO/Z5NISyaj4EPSL7PtAuBEFjMLQYM54Ouh3wSVomSjR/CaXDwRFrtBOBDR45ehAHGfDscYejrmZZYfCXLiUAZl6mdctt0beFLjHJCT9JAG2Q8nxNEhgRlNmkAZNJDieL9KuwjruvQorpAW7VlTUzyXOMDKeu7BtNCC12jsETXeTdQnJwNuCtfTUDIViXhhXr/JsiNgv63b6mEtwd6KK8NoU3QAb9OrQoPQ9Gp0MOixGxCk2Skz5cqcWII6AxFFl0kEhgDD7sXHy1P3EmYzgzSbCqLcklTp/AeMuIxB0eZF8rX2VLBERlMhBFAaBYkyr36NHjMJELufP77W6Blf9ELIynw7iCnjXiR+IMTVM1uGlKKE1g1s77bw=
+```
+
+> For more information about Postman environments, you can visit [help page](https://www.getpostman.com/docs/environments)
 ### User Endpoints
 
 #### Create new User
@@ -121,7 +136,7 @@ All http methods means same things for all endpoints
 
 Returns
 
-`204` or `422` response codes
+`201` or `422` response codes
 
 #### Obtain access token with password
 
@@ -223,6 +238,8 @@ Returns `204` or `422` http code
 
 #### Remove a device
 
-`DELETE` `v1.0/self/device/:id`
+`DELETE` `v1.0/self/device/:device-id`
+
+> This device-id : onesignal token, not object id
 
 Returns `204` or `404`

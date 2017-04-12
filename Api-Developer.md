@@ -1,6 +1,6 @@
 - [Installation](#installation)
     - [Start Install](#start-install)
-    - [Fcm Install](#fcm-install)
+    - [Onesignal Install](#onesignal-install)
 - [Development](#development)
     - [Protect routes with tokens](#protect-routes-with-tokens)
     - [Add new Api Clients](#add-new-api-clients)
@@ -100,12 +100,13 @@ Client Secret: pWgy0Vl3od4KICQ3OfMPBJTm1WGsWsdJAQ28r3nr
 
 11 - Let's start build amazing features!
 
-### FCM Install
+### Onesignal Install
 
 For complete fcm install you just need add FCM variables to `.env` file
 ```
-FCM_SERVER_KEY=
-FCM_SENDER_ID=
+ONESIGNAL_APP_ID=
+ONESIGNAL_REST_API_KEY=
+ONESIGNAL_AUTH_API_KEY=#optional
 ```
 
 You can obtain these values from Google Project page.
@@ -163,4 +164,4 @@ For more info about response transformers you can visit [Transformers](http://fr
 ### Notifications
 - For send notification you can use `notification` function in `app/helpers.php` page
 
-For more info about notifications you can visit [Laravel FCM](https://github.com/brozot/Laravel-FCM) page
+For more info about notifications you can visit [Laravel Onesignal](https://github.com/berkayk/laravel-onesignal) page
