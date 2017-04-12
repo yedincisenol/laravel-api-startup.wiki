@@ -102,7 +102,7 @@ Client Secret: pWgy0Vl3od4KICQ3OfMPBJTm1WGsWsdJAQ28r3nr
 
 ### Onesignal Install
 
-For complete fcm install you just need add FCM variables to `.env` file
+For complete Onesignal install you just need add Onesignal variables to `.env` file
 ```
 ONESIGNAL_APP_ID=
 ONESIGNAL_REST_API_KEY=

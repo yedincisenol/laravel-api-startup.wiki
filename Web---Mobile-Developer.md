@@ -231,7 +231,7 @@ Return body
 
 | Field         | Means                                 | Required  |
 |---------------|---------------------------------------|-----------|
-| device_id     | Device registration id (From FCM)     | Yes       |
+| device_id     | Device registration id (From Onesignal)     | Yes       |
 | device_type   | Device type (ios,android or web)      | Yes       |
 
 Returns `204` or `422` http code
