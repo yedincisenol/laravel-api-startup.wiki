@@ -8,6 +8,7 @@
 - [Endpoints](#endpoints)
     - [User](#user-endpoints)
     - [Device](#user-devices)
+    - [User Settings](#user-settings)
 
 Api is live on: `http://api-startup.yedincisenol.com/` and default version is `v1.0/`.
 
@@ -243,3 +244,28 @@ Returns `204` or `422` http code
 > This device-id : onesignal token, not object id
 
 Returns `204` or `404`
+
+### User settings
+
+#### List settings
+
+`GET` `v1.0/self/setting`
+
+```
+{
+  "data": {
+    "is_notification_on": "1"
+  }
+}
+```
+
+#### Save or Update setting
+
+`POST` `v1.0/self/setting`
+
+> These field names defined by Api Developer. In our example:
+
+| Field                 | Means                      | Required  |
+|-----------------------|----------------------------|-----------|
+| is_notification_active| Notification active status | No        |
+
