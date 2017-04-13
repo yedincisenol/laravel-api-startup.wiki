@@ -267,5 +267,5 @@ Returns `204` or `404`
 
 | Field                 | Means                      | Required  |
 |-----------------------|----------------------------|-----------|
-| is_notification_active| Notification active status | No        |
+| is_notification_on    | Notification active status | No        |
 
