@@ -1,0 +1,1 @@
+[yedincisenol.com](http://yedincisenol.com) && [Yeni Bilişim](http://yeni.co)
