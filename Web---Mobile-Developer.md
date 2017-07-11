@@ -9,6 +9,7 @@
     - [User](#user-endpoints)
     - [Device](#user-devices)
     - [User Settings](#user-settings)
+    - [Notification](#notification)
 
 Api is live on: `http://api-startup.yedincisenol.com/` and default version is `v1.0/`.
 
@@ -156,6 +157,24 @@ Returns
 
 `200`, `401` response codes
 
+### Login-Register with Social media (Provider) <a name="login-with-provider"></a>
+
+`POST` `v1.0/login/{provider}`
+
+> This endpoint returns fresh Api access token
+
+| Field                 | Means                                                 | Required  |
+|-----------------------|-------------------------------------------------------|-----------|
+| name                  | Users fullname                                        | Yes |
+| email                 | Users email                                           | Yes |
+| access_token          | Access token obtain from provider                     | Yes |
+| refresh_token         | Refresh token obtain from provider                    | Yes |
+| expires_at            | Access token expire date (Format: 2017-05-15 19:23)   | Yes |
+
+Returns 
+
+`200`, `422` response codes
+
 ### User Devices
 
 Important notice: The endpoints in under `v1.0/self` requires user Auth. For auth you must
@@ -269,3 +288,12 @@ Returns `204` or `404`
 |-----------------------|----------------------------|-----------|
 | is_notification_on    | Notification active status | No        |
 
+## Send Notification to Custom Device <a name="notification"></a>
+
+`POST` `v1.0/notification`
+
+| Field                 | Means                      | Required  |
+|-----------------------|----------------------------|-----------|
+| device_id             | Notification token         | Yes       |
+| notification_body     | Notification header        | Yes       |
+| notification_data     | Notification data array    | No        |
