@@ -159,17 +159,21 @@ Returns
 
 ### Login-Register with Social media (Provider) <a name="login-with-provider"></a>
 
-`POST` `v1.0/login/{provider}`
+`POST` `oauth/token`
 
 > This endpoint returns fresh Api access token
 
 | Field                 | Means                                                 | Required  |
 |-----------------------|-------------------------------------------------------|-----------|
-| name                  | Users fullname                                        | Yes |
-| email                 | Users email                                           | Yes |
-| access_token          | Access token obtain from provider                     | Yes |
-| refresh_token         | Refresh token obtain from provider                    | Yes |
-| expires_at            | Access token expire date (Format: 2017-05-15 19:23)   | Yes |
+| name                  | Users fullname                                        | Yes       |
+| email                 | Users email                                           | Yes       |
+| access_token          | Access token obtain from provider                     | Yes       |
+| refresh_token         | Refresh token obtain from provider                    | Yes       |
+| expires_at            | Access token expire date (Format: 2017-05-15 19:23)   | Yes       |
+| grant_type            | In general is (*)                                     |   Yes     |
+| client_id             | Your client id                                        |   Yes     |
+| client_secret         | Your client secret                                    |   Yes     |
+| scope                 | Scope for token                                       |   Yes     |
 
 Returns 
 
