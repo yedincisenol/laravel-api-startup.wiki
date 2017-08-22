@@ -28,13 +28,13 @@
 cd api
 touch storage/oauth-private.key
 chmod 600 storage/oauth-private.key
+php -r "copy('.env.example', '.env');"
 composer install 
 ```
 
 3 - Setup Laravel App Secret
 
 ```
-php -r "copy('.env.example', '.env');"
 php artisan key:generate
 ```
 
