@@ -26,6 +26,8 @@
 
 ``` 
 cd api
+touch storage/oauth-private.key
+chmod 600 storage/oauth-private.key
 composer install 
 ```
 
