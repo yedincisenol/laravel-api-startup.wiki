@@ -109,7 +109,7 @@ ONESIGNAL_REST_API_KEY=
 ONESIGNAL_AUTH_API_KEY=#optional
 ```
 
-You can obtain these values from Google Project page.
+You can obtain these values from Onesignal project page.
 
 ## Development
 
