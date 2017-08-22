@@ -64,7 +64,7 @@ php artisan migrate
 7 - Create Passport client for Api authenticate for first api client
 
 ```
-php artisan passport:install
+php artisan passport:install --force
 ```
 
 Result:
