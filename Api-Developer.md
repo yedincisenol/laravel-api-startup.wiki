@@ -27,7 +27,7 @@
 ``` 
 cd api
 touch storage/oauth-private.key
-(For windows:  echo .> .\storage\oauth-private.key )
+(For windows: type null >> .\storage\oauth-private.key )
 chmod 600 storage/oauth-private.key
 php -r "copy('.env.example', '.env');"
 composer install 
