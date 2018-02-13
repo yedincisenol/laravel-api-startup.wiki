@@ -18,27 +18,11 @@
 
 ### Start Install
 
-1 - Clone the project to api folder
+1 - Install via Composer
 
-`` git clone https://github.com/yedincisenol/laravel-api-startup api`` 
+`` composer create-project yedincisenol/api-startup `` 
 
-2 - Run composer for install packages
-
-``` 
-cd api
-php -r "touch('storage/oauth-private.key');";
-chmod 600 storage/oauth-private.key
-php -r "copy('.env.example', '.env');"
-composer install 
-```
-
-3 - Setup Laravel App Secret
-
-```
-php artisan key:generate
-```
-
-4 - Add api values to your `.env` file
+2 - Add api values to your `.env` file
 
 ```
 API_STANDARDS_TREE=vnd
@@ -48,7 +32,7 @@ API_NAME="Laravel Api Startup"
 API_PREFIX=
 ```
 
-5 - Create database and database user and set `.env` file
+3 - Create database and database user and set `.env` file
 ```
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -58,12 +42,12 @@ DB_USERNAME=database_username
 DB_PASSWORD=database_user_password
 ```
 
-6 - Run migration for table generate
+4 - Run migration for table generate
 ```
 php artisan migrate
 ```
 
-7 - Create Passport client for Api authenticate for first api client
+5 - Create Passport client for Api authenticate for first api client
 
 ```
 php artisan passport:install --force
