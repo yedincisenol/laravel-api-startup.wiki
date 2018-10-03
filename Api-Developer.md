@@ -194,11 +194,3 @@ For more info about response transformers you can visit [Transformers](http://fr
 - For send notification you can use `notification` function in `app/helpers.php` page
 
 For more info about notifications you can visit [Laravel Onesignal](https://github.com/berkayk/laravel-onesignal) page
-
-### Settings variables
-
-The settings variables defines in `.env` files like this
-
-```
-PROJECT_AVAILABLE_SETTINGS=is_notification_on,show_profile_photo
-```
