@@ -18,7 +18,50 @@
 
 ### Start Install
 
-1 - Install via Composer
+## Install via Docker
+
+1 - Copy `docker.env` file as `.env` file
+
+``cp .env.docker .env``
+
+2 - Start docker services
+
+``docker-compose up -d`` 
+
+3 - Install php container depencies
+
+``docker-compose exec php bash -c "cd /var/www/api && composer install" ``
+
+4 - Add api values to your `.env` file
+
+```
+API_STANDARDS_TREE=vnd
+API_DOMAIN=api-startup.yedincisenol.com # For example
+API_VERSION=v1.0
+API_NAME="Laravel Api Startup"
+API_PREFIX=
+```
+
+5 - Create database and passport client for Api authenticate for first api client
+
+```
+docker-compose exec php bash -c "cd /var/www/api && php artisan migrate && php artisan passport:install --force"
+```
+
+Result:
+```
+Personal access client created successfully.
+Client ID: 1
+Client Secret: ShKAAPQBByO37poM0muXBM6Sc3Tl6CTNrl1N4z66
+Password grant client created successfully.
+Client ID: 2
+Client Secret: pWgy0Vl3od4KICQ3OfMPBJTm1WGsWsdJAQ28r3nr
+
+```
+
+Continue at Install via Composer step 8
+
+## Install via Composer
 
 `` composer create-project yedincisenol/api-startup `` 
 
