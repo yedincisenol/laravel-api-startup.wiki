@@ -112,6 +112,19 @@ Client Secret: pWgy0Vl3od4KICQ3OfMPBJTm1WGsWsdJAQ28r3nr
 
 8 - Configure your virtual server for access api domain
 
+Sample config with Nginx and Proxy Pass
+```
+server {
+   listen 80;
+   server_name api-startup.yedincisenol.com;
+   location / {
+      proxy_pass_request_headers on;
+      proxy_set_header host $host;
+      proxy_pass http://127.0.0.1:8091$uri;
+   }
+}
+```
+
 9 - Test first endpoint and create first user via Postman
  - Method: `POST`
  - Url: `http://your-api-domain.com/v1.0/register`
